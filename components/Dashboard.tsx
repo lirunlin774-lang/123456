@@ -6,90 +6,48 @@ import ReactMarkdown from 'react-markdown';
 interface Props { context: string; }
 
 const Dashboard: React.FC<Props> = ({ context }) => {
-  const [loadingFin, setLoadingFin] = useState(true);
-  const [loadingReg, setLoadingReg] = useState(true);
-  const [finData, setFinData] = useState<{ text: string, chunks: any[] } | null>(null);
-  const [regData, setRegData] = useState<{ text: string, chunks: any[] } | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [fin, setFin] = useState("");
+  const [reg, setReg] = useState("");
 
   useEffect(() => {
-    loadAll();
-  }, [context]);
+    load();
+  }, []);
 
-  const loadAll = () => {
-    loadFin();
-    loadReg();
-  };
-
-  const loadFin = async () => {
-    setLoadingFin(true);
-    const res = await fetchFinancialNews("四川", context);
-    setFinData(res);
-    setLoadingFin(false);
-  };
-
-  const loadReg = async () => {
-    setLoadingReg(true);
-    const res = await fetchRegulatoryUpdates(context);
-    setRegData(res);
-    setLoadingReg(false);
+  const load = async () => {
+    setLoading(true);
+    const [f, r] = await Promise.all([
+      fetchFinancialNews("四川"),
+      fetchRegulatoryUpdates()
+    ]);
+    setFin(f.text);
+    setReg(r.text);
+    setLoading(false);
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-20">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-black text-slate-800 tracking-tight">每日极简视点</h2>
-          <p className="text-sm text-slate-500">仅展示对分红险销售最有用的核心动态</p>
-        </div>
-        <button 
-          onClick={loadAll}
-          className="flex items-center space-x-2 px-6 py-3 bg-slate-900 text-white rounded-2xl text-xs font-bold hover:bg-black transition-all shadow-xl"
-        >
-          <i className="fas fa-sync-alt"></i>
-          <span>极速刷新</span>
+    <div className="space-y-6">
+      <div className="flex justify-end">
+        <button onClick={load} className="text-[10px] font-black text-indigo-600 flex items-center">
+          <i className="fas fa-sync-alt mr-1"></i> 极速刷新
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* 精简资讯 */}
-        <div className="bg-white p-8 rounded-[3rem] shadow-sm border border-slate-100">
-          <div className="flex items-center space-x-3 mb-6">
-            <div className="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center text-white">
-              <i className="fas fa-bolt"></i>
-            </div>
-            <h3 className="text-lg font-black text-slate-800">关键催化剂</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
+          <div className="flex items-center space-x-2 mb-4">
+            <i className="fas fa-bolt text-indigo-600"></i>
+            <h4 className="font-black text-sm text-slate-800 tracking-tight">核心新闻</h4>
           </div>
-
-          {loadingFin ? (
-            <div className="space-y-4 animate-pulse">
-              <div className="h-4 bg-slate-100 rounded-full w-3/4"></div>
-              <div className="h-12 bg-slate-50 rounded-2xl w-full"></div>
-            </div>
-          ) : (
-            <div className="prose prose-slate prose-sm max-w-none">
-              <ReactMarkdown>{finData?.text || ""}</ReactMarkdown>
-            </div>
-          )}
+          {loading ? <div className="h-12 bg-slate-50 animate-pulse rounded-2xl" /> : <p className="text-xs text-slate-600 leading-relaxed">{fin}</p>}
         </div>
 
-        {/* 精简监管 */}
-        <div className="bg-slate-50 p-8 rounded-[3rem] border border-slate-200/60">
-          <div className="flex items-center space-x-3 mb-6">
-            <div className="w-10 h-10 bg-slate-800 rounded-2xl flex items-center justify-center text-white">
-              <i className="fas fa-gavel"></i>
-            </div>
-            <h3 className="text-lg font-black text-slate-800">政策哨点</h3>
+        <div className="bg-slate-50 p-8 rounded-[2.5rem] border border-slate-200/50">
+          <div className="flex items-center space-x-2 mb-4">
+            <i className="fas fa-gavel text-slate-800"></i>
+            <h4 className="font-black text-sm text-slate-800 tracking-tight">监管风向</h4>
           </div>
-
-          {loadingReg ? (
-            <div className="space-y-4 animate-pulse">
-              <div className="h-12 bg-white rounded-2xl w-full"></div>
-            </div>
-          ) : (
-            <div className="prose prose-slate prose-sm max-w-none">
-              <ReactMarkdown>{regData?.text || ""}</ReactMarkdown>
-            </div>
-          )}
+          {loading ? <div className="h-12 bg-white animate-pulse rounded-2xl" /> : <p className="text-xs text-slate-600 leading-relaxed">{reg}</p>}
         </div>
       </div>
     </div>

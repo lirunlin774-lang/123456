@@ -11,15 +11,12 @@ export interface KnowledgeEntry {
   uploadDate: string;
 }
 
-// Added EVALUATION tab to support the company evaluation feature
 export enum AppTab {
   DASHBOARD = 'dashboard',
-  BENCHMARK = 'benchmark',
   STRATEGY = 'strategy',
   OBJECTION = 'objection',
   THEORY = 'theory',
   CONTEXT = 'context',
   MEME = 'meme',
-  COMEDY = 'comedy',
-  EVALUATION = 'evaluation'
+  COMEDY = 'comedy'
 }
