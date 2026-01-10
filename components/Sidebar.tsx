@@ -21,43 +21,44 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, isOpen, togg
   ];
 
   return (
-    <div className={`${isOpen ? 'w-60' : 'w-20'} h-full bg-white border-r border-slate-200 transition-all duration-300 flex flex-col shadow-sm z-50`}>
-      <div className="p-6 flex items-center justify-between">
-        <div className={`flex items-center space-x-2 ${!isOpen && 'hidden'}`}>
-          <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center text-white shadow-lg">
-            <i className="fas fa-bolt text-xs"></i>
+    <div className={`${isOpen ? 'w-72' : 'w-24'} floating-sidebar z-50`}>
+      <div className="p-8 flex items-center justify-between">
+        <div className={`flex items-center space-x-3 ${!isOpen && 'hidden'}`}>
+          <div className="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-600/20">
+            <i className="fas fa-bolt"></i>
           </div>
-          <span className="font-black text-slate-800 text-sm tracking-tight">AI 拓客助手</span>
+          <span className="font-black text-white text-xl tracking-tighter">AI 助手</span>
         </div>
-        <button onClick={toggle} className="p-2 hover:bg-slate-100 rounded-lg text-slate-400">
+        <button onClick={toggle} className="w-10 h-10 flex items-center justify-center hover:bg-white/10 rounded-2xl text-slate-500 transition-colors">
           <i className={`fas ${isOpen ? 'fa-chevron-left' : 'fa-bars'}`}></i>
         </button>
       </div>
 
-      <nav className="flex-1 px-3 space-y-1 mt-4 overflow-y-auto custom-scrollbar">
+      <nav className="flex-1 px-4 space-y-2 mt-6 overflow-y-auto custom-scrollbar">
         {menuItems.map((item) => (
           <button
             key={item.id}
             onClick={() => setActiveTab(item.id)}
-            className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all ${
+            className={`w-full flex items-center space-x-4 px-5 py-4 rounded-2xl transition-all duration-300 ${
               activeTab === item.id 
-                ? 'bg-slate-900 text-white shadow-lg' 
-                : 'text-slate-500 hover:bg-slate-50'
+                ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/10' 
+                : 'text-slate-500 hover:text-slate-200 hover:bg-white/5'
             }`}
           >
-            <i className={`fas ${item.icon} w-5 text-center text-sm`}></i>
-            <span className={`text-xs font-bold ${!isOpen && 'hidden'}`}>{item.label}</span>
+            <i className={`fas ${item.icon} text-lg w-6 text-center`}></i>
+            <span className={`text-sm font-bold tracking-tight ${!isOpen && 'hidden'}`}>{item.label}</span>
           </button>
         ))}
       </nav>
 
-      <div className="p-6 border-t border-slate-50">
-        <div className={`flex items-center space-x-3 ${!isOpen && 'hidden'}`}>
-          <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center border border-slate-200">
-            <i className="fas fa-user text-xs text-slate-400"></i>
+      <div className="p-8 border-t border-white/5 bg-black/20">
+        <div className={`flex items-center space-x-4 ${!isOpen && 'hidden'}`}>
+          <div className="w-10 h-10 rounded-2xl bg-slate-800 flex items-center justify-center border border-white/10 shadow-inner">
+            <i className="fas fa-user-tie text-slate-400"></i>
           </div>
           <div className="overflow-hidden">
-            <p className="text-[10px] font-black text-slate-800">四川经理</p>
+            <p className="text-[11px] font-black text-white tracking-tight">四川渠道经理</p>
+            <p className="text-[9px] text-slate-500 font-bold uppercase mt-0.5 tracking-widest truncate">FOSUN Pramerica</p>
           </div>
         </div>
       </div>

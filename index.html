@@ -5,84 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>保险拓客AI私人助理 - 复星保德信四川分公司</title>
-    <!-- 引入基础图标库 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- 使用 Tailwind Play CDN 确保预览和生产环境风格高度一致 -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
-                    },
-                    borderRadius: {
-                        '4xl': '2rem',
-                        '5xl': '3rem',
-                    },
-                    colors: {
-                        slate: {
-                            850: '#1e293b',
-                            950: '#020617',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- 标准 CSS 样式块，不使用 @apply 避免 Vite 构建报错 -->
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-        body {
-            background-color: #f8fafc;
-            color: #0f172a;
-            -webkit-font-smoothing: antialiased;
-            font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-        }
-
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 5px;
-        }
-        
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #e2e8f0;
-            border-radius: 99px;
-        }
-
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #cbd5e1;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-        
-        .animate-float {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        /* 修复 Markdown 渲染在白底下的可读性 */
-        .prose pre {
-            background-color: #1e293b !important;
-            color: #f8fafc !important;
-            border-radius: 1rem;
-            padding: 1rem;
-        }
-    </style>
-    
     <script type="importmap">
 {
   "imports": {
@@ -98,7 +21,7 @@
 }
 </script>
 </head>
-<body>
+<body class="bg-slate-50">
     <div id="root"></div>
     <script type="module" src="./index.tsx"></script>
 </body>

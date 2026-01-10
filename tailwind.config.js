@@ -3,7 +3,10 @@
 export default {
   content: [
     "./index.html",
-    "./**/*.{js,ts,jsx,tsx}",
+    "./index.tsx",
+    "./App.tsx",
+    "./components/**/*.{js,ts,jsx,tsx}",
+    "./services/**/*.{js,ts,jsx,tsx}"
   ],
   theme: {
     extend: {
@@ -17,7 +20,11 @@ export default {
       colors: {
         slate: {
           850: '#1e293b',
+          950: '#020617',
         }
+      },
+      boxShadow: {
+        'premium': '0 25px 50px -12px rgba(0, 0, 0, 0.03)',
       }
     },
   },
