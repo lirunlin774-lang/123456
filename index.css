@@ -7,18 +7,18 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900;
+    @apply bg-slate-50 text-slate-900 antialiased;
     font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   }
 }
 
 @layer components {
   .glass-effect {
-    @apply bg-white/90 backdrop-blur-md;
+    @apply bg-white/80 backdrop-blur-xl border border-white/20;
   }
   
   .custom-scrollbar::-webkit-scrollbar {
-    width: 4px;
+    width: 5px;
   }
   
   .custom-scrollbar::-webkit-scrollbar-track {
@@ -26,10 +26,19 @@
   }
   
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-slate-200 rounded-full;
+    @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
   }
   
-  .transition-all {
-    @apply transition-all duration-300 ease-in-out;
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .meme-card-active {
+    @apply ring-4 ring-indigo-500 shadow-2xl scale-[1.02] bg-indigo-50;
   }
 }
